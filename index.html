@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027!</title>
+    <style>
+        body {
+            background: radial-gradient(circle, #1a0033, #000000);
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .card {
+            max-width: 450px;
+            margin: 30px auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #ffcc00;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.4);
+        }
+        h1 { color: #ffcc00; font-size: 28px; }
+        .sender { color: #00ffcc; font-size: 24px; font-weight: bold; margin: 10px 0; }
+        .ad-box {
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(0,0,0,0.5);
+            border: 1px dashed #666;
+            font-size: 12px;
+            color: #aaa;
+        }
+        input {
+            width: 80%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+        button {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-top: 10px;
+            cursor: pointer;
+            width: 86%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP AD SPACE -->
+    <div class="ad-box">
+        <!-- Ethe apna Adsterra / Monetag Banner Code paste karo -->
+        Advertisement Space (Top)
+    </div>
+
+    <div class="card">
+        <p>✨ ਤੁਹਾਨੂੰ ਅਤੇ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਨੂੰ ✨</p>
+        <div class="sender" id="senderName">ਤੁਹਾਡੇ ਦੋਸਤ ਵੱਲੋਂ</div>
+        <h1>🎉 Happy New Year 2027 🎉</h1>
+        <p>ਨਵਾਂ ਸਾਲ ਤੁਹਾਡੀ ਜ਼ਿੰਦਗੀ ਵਿੱਚ ਖੁਸ਼ੀਆਂ ਅਤੇ ਤਰੱਕੀ ਲੈ ਕੇ ਆਵੇ!</p>
+
+        <input type="text" id="nameInput" placeholder="ਇੱਥੇ ਆਪਣਾ ਨਾਮ ਲਿਖੋ...">
+        <button onclick="shareOnWhatsApp()">👉 WhatsApp ਤੇ ਭੇਜੋ</button>
+    </div>
+
+    <!-- BOTTOM AD SPACE -->
+    <div class="ad-box">
+        <!-- Ethe apna duja Ad Code paste karo -->
+        Advertisement Space (Bottom)
+    </div>
+
+    <script>
+        // URL vichon naam check karke screen te dikhauna
+        const urlParams = new URLSearchParams(window.location.search);
+        const name = urlParams.get('n');
+        if (name) {
+            document.getElementById('senderName').innerText = name + " ਵੱਲੋਂ";
+        }
+
+        // WhatsApp te nawa link bana ke share karna
+        function shareOnWhatsApp() {
+            const userName = document.getElementById('nameInput').value.trim();
+            if (!userName) {
+                alert("ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਆਪਣਾ ਨਾਮ ਲਿਖੋ!");
+                return;
+            }
+            const baseUrl = window.location.origin + window.location.pathname;
+            const shareUrl = baseUrl + "?n=" + encodeURIComponent(userName);
+            const message = `*${userName}* ਨੇ ਤੁਹਾਡੇ ਲਈ ਨਵੇਂ ਸਾਲ ਦਾ ਖਾਸ ਤੋਹਫ਼ਾ ਭੇਜਿਆ ਹੈ! 🎁👇\n${shareUrl}`;
+            window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(message), "_blank");
+        }
+    </script>
+
+</body>
+</html>
