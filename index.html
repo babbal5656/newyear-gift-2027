@@ -10,12 +10,19 @@
             color: #ffffff;
             font-family: Arial, sans-serif;
             text-align: center;
-            padding: 20px;
+            padding: 15px;
             margin: 0;
+        }
+        .ad-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px auto;
+            min-height: 50px;
         }
         .card {
             max-width: 450px;
-            margin: 30px auto;
+            margin: 20px auto;
             background: rgba(255, 255, 255, 0.1);
             padding: 25px;
             border-radius: 15px;
@@ -24,14 +31,6 @@
         }
         h1 { color: #ffcc00; font-size: 28px; }
         .sender { color: #00ffcc; font-size: 24px; font-weight: bold; margin: 10px 0; }
-        .ad-box {
-            margin: 15px 0;
-            padding: 10px;
-            background: rgba(0,0,0,0.5);
-            border: 1px dashed #666;
-            font-size: 12px;
-            color: #aaa;
-        }
         input {
             width: 80%;
             padding: 12px;
@@ -56,10 +55,18 @@
 </head>
 <body>
 
-    <!-- TOP AD SPACE -->
-    <div class="ad-box">
-        <!-- Ethe apna Adsterra / Monetag Banner Code paste karo -->
-        Advertisement Space (Top)
+    <!-- Adsterra 320x50 Banner Code -->
+    <div class="ad-container">
+        <script>
+          atOptions = {
+            'key' : 'feda68fd234b9ba498894dd9a1d5baf8',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bicea.org/22/feda68fd234b9ba498894dd9a1d5baf8"></script>
     </div>
 
     <div class="card">
@@ -72,21 +79,13 @@
         <button onclick="shareOnWhatsApp()">👉 WhatsApp ਤੇ ਭੇਜੋ</button>
     </div>
 
-    <!-- BOTTOM AD SPACE -->
-    <div class="ad-box">
-        <!-- Ethe apna duja Ad Code paste karo -->
-        Advertisement Space (Bottom)
-    </div>
-
     <script>
-        // URL vichon naam check karke screen te dikhauna
         const urlParams = new URLSearchParams(window.location.search);
         const name = urlParams.get('n');
         if (name) {
             document.getElementById('senderName').innerText = name + " ਵੱਲੋਂ";
         }
 
-        // WhatsApp te nawa link bana ke share karna
         function shareOnWhatsApp() {
             const userName = document.getElementById('nameInput').value.trim();
             if (!userName) {
@@ -96,4 +95,12 @@
             const baseUrl = window.location.origin + window.location.pathname;
             const shareUrl = baseUrl + "?n=" + encodeURIComponent(userName);
             const message = `*${userName}* ਨੇ ਤੁਹਾਡੇ ਲਈ ਨਵੇਂ ਸਾਲ ਦਾ ਖਾਸ ਤੋਹਫ਼ਾ ਭੇਜਿਆ ਹੈ! 🎁👇\n${shareUrl}`;
-            window.open("https://api.whatsapp.com/send?text=" + encodeURICom
+            window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(message), "_blank");
+        }
+    </script>
+
+    <!-- Adsterra Social Bar Code -->
+    <script data-cfasync="false" src="https://bicea.org/14/c320b1b1991f1bbbecb79b81f97d7ffd"></script>
+
+</body>
+</html>
